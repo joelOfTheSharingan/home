@@ -150,31 +150,33 @@ h1 {
     padding: 15px;
   }
 
+  /* h1 hidden in mobile */
   h1 {
-    position: static;
-    margin-bottom: 15px;
-    font-size: 22px;
-    text-align: center;
+    display: none;
   }
 
   #display {
     width: 100%;
     max-width: 420px;
 
-    height: calc(100vh - 80px); /* 🔥 fills screen */
+    height: 100vh; /* 🔥 full height */
 
     margin: 0 auto;
-    padding: 12px;
-    border-radius: 14px;
+    padding: 16px;
+    border-radius: 0; /* full screen look */
 
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
   }
 
   #result {
-    height: 90px;
-    font-size: 28px;
-    padding: 12px;
+    height: 140px; /* 🔥 bigger screen */
+    font-size: 36px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
   }
 
   #keyboard {
