@@ -194,12 +194,15 @@ h1 {
   }
 }
 
-/* Back link */
+/* Back link — in normal flow, aligned to the calculator width */
+.top-bar {
+  width: 620px;
+  max-width: 95%;
+  margin-bottom: 18px;
+  text-align: left;
+}
 .back-link {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 10;
+  display: inline-flex;
   color: #e6e6e6;
   font-size: 13px;
   font-weight: 600;
@@ -212,12 +215,14 @@ h1 {
 }
 .back-link:hover { color: #00ff9c; border-color: #00ff9c; }
 @media (max-width: 768px) {
-  .back-link { top: 10px; left: 10px; font-size: 12px; padding: 7px 12px; }
+  .top-bar { width: 100%; max-width: 420px; }
+  .back-link { font-size: 12px; padding: 7px 12px; }
+  #display { height: calc(100vh - 92px); }
 }
 </style>
   </head>
 <body>
-  <a href="./" class="back-link">← Back to portfolio</a>
+  <div class="top-bar"><a href="./" class="back-link">← Back to portfolio</a></div>
   <h1>Calculator</h1>
 
   <div id="display">

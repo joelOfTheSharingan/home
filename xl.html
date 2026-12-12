@@ -17,19 +17,24 @@
       filter: drop-shadow(0 0 6px #22c55e88);
     }
 
-    /* Back link */
+    /* Back link — seated at the left edge of .wrap, xl.css tokens */
     .back-link {
+      align-self: flex-start;
       display: inline-flex;
-      margin-bottom: 18px;
-      color: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       text-decoration: none;
       padding: 8px 14px;
-      border: 1px solid rgba(127,127,127,.4);
-      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: .2s;
     }
-    .back-link:hover { opacity: .75; }
+    .back-link:hover { color: var(--amber); border-color: var(--amber); }
   </style>
 </head>
 <body>
