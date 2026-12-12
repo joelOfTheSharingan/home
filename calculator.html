@@ -193,9 +193,31 @@ h1 {
     font-size: 26px;
   }
 }
+
+/* Back link */
+.back-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  color: #e6e6e6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(20,23,28,.85);
+}
+.back-link:hover { color: #00ff9c; border-color: #00ff9c; }
+@media (max-width: 768px) {
+  .back-link { top: 10px; left: 10px; font-size: 12px; padding: 7px 12px; }
+}
 </style>
   </head>
 <body>
+  <a href="./" class="back-link">← Back to portfolio</a>
   <h1>Calculator</h1>
 
   <div id="display">

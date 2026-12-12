@@ -399,6 +399,24 @@
             #grid { grid-template-columns: 1fr; }
             h1 { font-size: 52px; }
         }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            margin-bottom: 24px;
+            color: var(--c1);
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid rgba(0,229,255,.35);
+            border-radius: 999px;
+            background: rgba(0,229,255,.06);
+            transition: .2s;
+        }
+        .back-link:hover { background: rgba(0,229,255,.14); color: #fff; }
     </style>
 </head>
 <body>
@@ -410,6 +428,7 @@
 <div class="grain"></div>
 
 <div class="content">
+        <a href="./" class="back-link">← Back to portfolio</a>
  <header>
         <h1 class="main-heading">I CAME. I SAW.</h1>
         <h1 class="main-heading">I CONQUERED.</h1>

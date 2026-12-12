@@ -120,6 +120,28 @@ header {
         );
 }
 
+.back-link {
+    position: absolute;
+    top: 24px;
+    left: 5%;
+    z-index: 2;
+    color: var(--green);
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(0,255,200,.06);
+    transition: .2s;
+}
+
+.back-link:hover {
+    background: rgba(0,255,200,.14);
+    color: #fff;
+}
+
 header::before {
     content: "";
 
@@ -1264,6 +1286,8 @@ header > a:hover {
 ========================================================= -->
 
 <header>
+
+  <a href="../" class="back-link">← Back to portfolio</a>
 
 <div class="container">
 
