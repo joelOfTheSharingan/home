@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Joel Michael George</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    <style>
+        body { background: #121218; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .contact-card {
+            position: relative;
+            width: 260px;
+            height: 250px;
+            background: rgba(18, 18, 24, 0.75);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+        }
+        .box {
+            position: relative;
+            width: 100%;
+            height: 45px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .box:hover { transform: scale(1.02); }
+        .icon { width: 24px; height: 24px; fill: white; }
+    </style>
+</head>
+<body>
+    <div class="contact-card">
+        <a href="https://github.com/joelOfTheSharingan?tab=repositories" class="box">
+            <span class="icon">GitHub</span>
+        </a>
+        <a href="https://www.youtube.com/@joelOfTheSharingan" class="box">
+            <span class="icon">YouTube</span>
+        </a>
+        <a href="https://discord.gg/bd7ntEgSWh" class="box">
+            <span class="icon">Discord</span>
+        </a>
+        <a href="https://www.instagram.com/joelmichaelgeorge/" class="box">
+            <span class="icon">Instagram</span>
+        </a>
+    </div>
+</body>
+</html>
