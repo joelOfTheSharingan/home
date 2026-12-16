@@ -1,2690 +1,1012 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<meta name="description"
-      content="Smart Farm AI - AI-assisted plant monitoring using ESP32-CAM, Python, OpenCV and future autonomous drone technology.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Farm AI - AI-assisted plant monitoring using ESP32-CAM, Python, OpenCV and autonomous drone technology.">
 <title>Smart Farm AI</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --canvas: #0b0f0d;
+    --surface: #121815;
+    --surface-2: #18211c;
+    --border: #243029;
+    --border-hover: #385243;
+    --text: #f3f7f4;
+    --muted: #98aba0;
+    --faint: #62756a;
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.12);
+    --blue: #60a5fa;
+    --blue-soft: rgba(96, 165, 250, 0.12);
+    --amber: #fbbf24;
+    --rose: #f87171;
+    --slate: #94a3b8;
+    --r-xl: 24px;
+    --r-lg: 16px;
+    --r-md: 12px;
+    --r-sm: 8px;
+  }
 
-/* =========================================================
-   BASIC
-========================================================= */
-
-* {
+  * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
-}
+  }
 
-html {
+  html {
     scroll-behavior: smooth;
-}
+  }
 
-:root {
-    --green: #00ffc8;
-    --green2: #00ff96;
-    --blue: #62b6ff;
-    --yellow: #ffaa00;
-    --red: #ff3b30;
-    --purple: #b47cff;
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--canvas);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    --bg: #020609;
-    --panel: #07151a;
-    --panel2: #0a2027;
+  h1, h2, h3, h4, .brand {
+    font-family: 'Space Grotesk', sans-serif;
+  }
 
-    --line: rgba(0,255,200,.25);
-    --blue-line: rgba(98,182,255,.3);
-}
-
-body {
-    margin: 0;
-
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            #0b252c 0%,
-            #020609 45%,
-            #010304 100%
-        );
-
-    color: white;
-
-    font-family: Arial, sans-serif;
-}
-
-
-/* =========================================================
-   SCROLLBAR
-========================================================= */
-
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: #010405;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #0d4a48;
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--green);
-}
-
-
-/* =========================================================
-   CONTAINER
-========================================================= */
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-header {
-    min-height: 78vh;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    position: relative;
-
-    border-bottom: 1px solid var(--line);
-
-    overflow: hidden;
-
-    background:
-        radial-gradient(
-            circle at center,
-            #103038 0%,
-            #020609 65%
-        );
-}
-
-.back-link {
-    align-self: flex-start;
-    margin-bottom: 28px;
-    color: var(--green);
-    font-family: monospace;
-    font-size: 13px;
-    letter-spacing: 1px;
+  a {
+    color: inherit;
     text-decoration: none;
-    border: 1px solid var(--line);
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(0,255,200,.06);
-    transition: .2s;
-}
-
-.back-link:hover {
-    background: rgba(0,255,200,.14);
-    color: #fff;
-}
-
-header::before {
-    content: "";
-
-    position: absolute;
-
-    width: 400px;
-    height: 400px;
-
-    background: rgba(0,255,200,.08);
-
-    border-radius: 50%;
-
-    filter: blur(110px);
-}
-
-header .container {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.tag {
-    color: var(--green);
-
-    font-family: monospace;
-
-    letter-spacing: 3px;
-
-    font-size: 13px;
-}
-
-h1 {
-    color: var(--green);
-
-    font-size: clamp(45px, 8vw, 85px);
-
-    margin: 20px 0;
-
-    letter-spacing: 5px;
-
-    text-shadow:
-        0 0 15px rgba(0,255,200,.5),
-        0 0 40px rgba(0,255,200,.15);
-}
-
-.subtitle {
-    max-width: 700px;
-
-    margin: auto;
-
-    color: #a5b8b8;
-
-    font-family: monospace;
-
-    font-size: 16px;
-
-    line-height: 1.7;
-}
-
-.status {
-    display: inline-block;
-
-    margin-top: 30px;
-
-    padding: 10px 20px;
-
-    border: 1px solid var(--green);
-
-    border-radius: 25px;
-
-    color: var(--green);
-
-    font-family: monospace;
-
-    background: rgba(0,255,200,.05);
-
-    box-shadow:
-        0 0 15px rgba(0,255,200,.08);
-}
-
-.future-note {
-    margin-top: 18px;
-
-    color: #71898c;
-
-    font-family: monospace;
-
-    font-size: 12px;
-
-    line-height: 1.7;
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-section {
-    margin: 75px auto;
-}
-
-.section-title {
-    display: flex;
-
-    align-items: center;
-
-    gap: 15px;
-
-    margin-bottom: 30px;
-}
-
-.section-number {
-    color: var(--green);
-
-    font-family: monospace;
-
-    font-size: 14px;
-}
-
-h2 {
-    margin: 0;
-
-    font-size: 24px;
-
-    letter-spacing: 2px;
-}
-
-.section-line {
-    flex: 1;
-
-    height: 1px;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--line),
-            transparent
-        );
-}
-
-
-/* =========================================================
-   CARDS
-========================================================= */
-
-.cards {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 18px;
-}
-
-.card {
-    background: rgba(7,21,26,.9);
-
-    border: 1px solid var(--line);
-
-    border-radius: 12px;
-
-    padding: 25px;
-
-    transition: .25s;
-}
-
-.card:hover {
-    border-color: var(--green);
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 0 20px rgba(0,255,200,.08);
-}
-
-.card h3 {
-    color: var(--green);
-
-    font-size: 15px;
-
-    letter-spacing: 1px;
-}
-
-.card p {
-    color: #9fb3b5;
-
-    font-family: monospace;
-
-    line-height: 1.7;
-
-    font-size: 14px;
-}
-
-.current {
-    border-color: rgba(0,255,200,.35);
-}
-
-.future {
-    border-color: rgba(98,182,255,.35);
-}
-
-.future h3 {
-    color: var(--blue);
-}
-
-.future-tag {
-    display: inline-block;
-
-    margin-bottom: 8px;
-
-    color: var(--blue);
-
-    font-family: monospace;
-
-    font-size: 11px;
-
-    letter-spacing: 2px;
-}
-
-
-/* =========================================================
-   ICON IMAGES
-========================================================= */
-
-.icon {
-    width: 48px;
-    height: 48px;
-
-    margin: 0 auto 12px;
-
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* =========================================================
+     HEADER NAV
+  ========================================================= */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 15, 13, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    width: min(1140px, 92%);
+    margin: 0 auto;
+    height: 64px;
     display: flex;
     align-items: center;
-    justify-content: center;
-}
-
-.icon img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-
-    display: block;
-
-    filter:
-        drop-shadow(
-            0 0 8px rgba(0,255,200,.25)
-        );
-}
-
-.future-flow-box .icon img {
-    filter:
-        drop-shadow(
-            0 0 8px rgba(98,182,255,.3)
-        );
-}
-
-
-/* =========================================================
-   CARD ICON
-========================================================= */
-
-.card-icon {
-    width: 42px;
-    height: 42px;
-
-    margin-bottom: 15px;
-
-    object-fit: contain;
-
-    display: block;
-
-    filter:
-        drop-shadow(
-            0 0 7px rgba(0,255,200,.2)
-        );
-}
-
-
-/* =========================================================
-   IMAGES
-========================================================= */
-
-.images {
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    gap: 20px;
-}
-
-.image-card {
-    background: rgba(7,21,26,.9);
-
-    border: 1px solid var(--line);
-
-    border-radius: 12px;
-
-    padding: 12px;
-
-    transition: .25s;
-
-    overflow: hidden;
-}
-
-.image-card:hover {
-    border-color: var(--green);
-
-    box-shadow:
-        0 0 20px rgba(0,255,200,.08);
-}
-
-.image-card > img {
-    width: 100%;
-
-    height: 330px;
-
-    object-fit: contain;
-
-    background: #010405;
-
-    border-radius: 8px;
-
-    display: block;
-}
-
-.image-label {
-    padding: 14px 5px 5px;
-
-    color: var(--green);
-
-    font-family: monospace;
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-}
-
-.image-description {
-    padding: 4px 5px 8px;
-
-    color: #71898c;
-
-    font-family: monospace;
-
-    font-size: 12px;
-
-    line-height: 1.6;
-}
-
-
-/* =========================================================
-   CIRCUIT
-========================================================= */
-
-.circuit-card {
-    background:
-        linear-gradient(
-            180deg,
-            rgba(7,21,26,.95),
-            rgba(2,8,11,.95)
-        );
-
-    border: 1px solid var(--line);
-
-    border-radius: 14px;
-
-    padding: 15px;
-
-    text-align: center;
-}
-
-.circuit-card img {
-    display: block;
-
-    width: 100%;
-
-    max-height: 650px;
-
-    object-fit: contain;
-
-    background: #010405;
-
-    border-radius: 9px;
-}
-
-.circuit-caption {
-    padding: 18px 10px 8px;
-
-    color: var(--green);
-
-    font-family: monospace;
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-}
-
-
-/* =========================================================
-   FLOWCHART
-========================================================= */
-
-.flow-wrapper {
-    padding: 25px;
-
-    border: 1px solid var(--line);
-
-    border-radius: 15px;
-
-    background:
-        rgba(3,12,17,.7);
-
-    overflow-x: auto;
-}
-
-.flowchart {
-    min-width: 950px;
-
-    display: flex;
-
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
     align-items: center;
-
-    justify-content: center;
-
-    gap: 12px;
-}
-
-.flow-box {
-    width: 155px;
-
-    min-height: 155px;
-
-    padding: 20px 12px;
-
-    text-align: center;
-
-    background:
-        linear-gradient(
-            180deg,
-            #0a2027,
-            #061116
-        );
-
-    border: 1px solid var(--green);
-
-    border-radius: 12px;
-
-    box-shadow:
-        0 0 15px rgba(0,255,200,.08);
-
-    flex-shrink: 0;
-}
-
-.flow-box h3 {
-    color: var(--green);
-
-    margin: 5px 0 10px;
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-}
-
-.flow-box p {
-    margin: 0;
-
-    color: #8fa5a8;
-
-    font-family: monospace;
-
-    font-size: 11px;
-
-    line-height: 1.5;
-}
-
-.flow-arrow {
-    color: var(--green);
-
-    font-size: 27px;
-
-    font-weight: bold;
-
-    text-shadow:
-        0 0 10px var(--green);
-
-    flex-shrink: 0;
-}
-
-
-/* =========================================================
-   FUTURE DRONE FLOW
-========================================================= */
-
-.future-flow-wrapper {
-    padding: 25px;
-
-    border: 1px solid var(--blue-line);
-
-    border-radius: 15px;
-
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(98,182,255,.05),
-            rgba(3,12,17,.8)
-        );
-
-    overflow-x: auto;
-}
-
-.future-flowchart {
-    min-width: 900px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 12px;
-}
-
-.future-flow-box {
-    width: 160px;
-
-    min-height: 150px;
-
-    padding: 20px 12px;
-
-    text-align: center;
-
-    background:
-        linear-gradient(
-            180deg,
-            #0b1e2b,
-            #061116
-        );
-
-    border: 1px solid var(--blue);
-
-    border-radius: 12px;
-
-    box-shadow:
-        0 0 18px rgba(98,182,255,.07);
-
-    flex-shrink: 0;
-}
-
-.future-flow-box h3 {
-    color: var(--blue);
-
-    margin: 5px 0 10px;
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-}
-
-.future-flow-box p {
-    margin: 0;
-
-    color: #8fa5a8;
-
-    font-family: monospace;
-
-    font-size: 11px;
-
-    line-height: 1.5;
-}
-
-.future-arrow {
-    color: var(--blue);
-
-    font-size: 27px;
-
-    font-weight: bold;
-
-    text-shadow:
-        0 0 10px var(--blue);
-
-    flex-shrink: 0;
-}
-
-
-/* =========================================================
-   DETECTION
-========================================================= */
-
-.health-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    gap: 15px;
-}
-
-.health {
-    padding: 20px;
-
-    border-radius: 10px;
-
-    font-family: monospace;
-
-    transition: .2s;
-}
-
-.health:hover {
-    transform: translateY(-3px);
-}
-
-.health strong {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-family: Arial, sans-serif;
-}
-
-.healthy {
-    color: var(--green2);
-
-    border: 1px solid var(--green2);
-
-    background: rgba(0,255,150,.06);
-}
-
-.warning {
-    color: var(--yellow);
-
-    border: 1px solid var(--yellow);
-
-    background: rgba(255,170,0,.06);
-}
-
-.critical {
-    color: #ff4b4b;
-
-    border: 1px solid var(--red);
-
-    background: rgba(255,50,50,.06);
-}
-
-.offline {
-    color: #aaa;
-
-    border: 1px solid #555;
-
-    background: rgba(255,255,255,.03);
-}
-
-
-/* =========================================================
-   STEPS
-========================================================= */
-
-.steps {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 15px;
-}
-
-.step {
-    background: var(--panel);
-
-    border: 1px solid var(--line);
-
-    border-radius: 10px;
-
-    padding: 20px;
-
-    position: relative;
-}
-
-.step-number {
-    color: var(--green);
-
-    font-family: monospace;
-
-    font-size: 12px;
-
-    margin-bottom: 10px;
-}
-
-.step h3 {
-    margin: 5px 0;
-
-    font-size: 15px;
-}
-
-.step p {
-    color: #9fb3b5;
-
-    font-family: monospace;
-
-    font-size: 13px;
-
-    line-height: 1.6;
-}
-
-
-/* =========================================================
-   ARCHITECTURE
-========================================================= */
-
-.architecture-card {
-    background: var(--panel);
-
-    border: 1px solid var(--line);
-
-    border-radius: 14px;
-
-    padding: 30px;
-
-    overflow-x: auto;
-}
-
-.architecture {
-    min-width: 700px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
     gap: 10px;
-}
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
 
-.arch-box {
-    padding: 18px 22px;
-
-    background: #081a20;
-
-    border: 1px solid var(--green);
-
-    border-radius: 8px;
-
-    color: var(--green);
-
-    font-family: monospace;
-
-    text-align: center;
-
-    white-space: nowrap;
-}
-
-.arch-box-image {
+  .brand-mark {
     width: 28px;
     height: 28px;
-
-    object-fit: contain;
-
-    vertical-align: middle;
-
-    margin-right: 7px;
-
-    filter:
-        drop-shadow(
-            0 0 6px rgba(0,255,200,.25)
-        );
-}
-
-.arch-box.future-arch {
-    border-color: var(--blue);
-
-    color: var(--blue);
-
-    box-shadow:
-        0 0 12px rgba(98,182,255,.06);
-}
-
-.arch-box.future-arch .arch-box-image {
-    filter:
-        drop-shadow(
-            0 0 6px rgba(98,182,255,.3)
-        );
-}
-
-.arch-arrow {
-    color: var(--green);
-
-    font-size: 22px;
-}
-
-.arch-arrow.future-arch {
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   ROADMAP
-========================================================= */
-
-.roadmap {
+    border-radius: 7px;
+    background: var(--emerald-soft);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--emerald);
     display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    gap: 20px;
-}
-
-.roadmap-card {
-    padding: 25px;
-
-    background: var(--panel);
-
-    border-radius: 12px;
-
-    border: 1px solid var(--line);
-}
-
-.roadmap-card h3 {
-    margin-top: 0;
-
-    color: var(--green);
-
-    font-size: 16px;
-}
-
-.roadmap-card.future-roadmap {
-    border-color: rgba(98,182,255,.35);
-}
-
-.future-roadmap h3 {
-    color: var(--blue);
-}
-
-.roadmap-list {
-    padding: 0;
-
-    margin: 15px 0 0;
-
-    list-style: none;
-}
-
-.roadmap-list li {
-    padding: 10px 0;
-
-    color: #9fb3b5;
-
-    border-bottom: 1px solid rgba(255,255,255,.05);
-
-    font-family: monospace;
-
-    font-size: 13px;
-}
-
-.roadmap-list li:last-child {
-    border-bottom: none;
-}
-
-.roadmap-list li::before {
-    content: "→ ";
-
-    color: var(--green);
-}
-
-.future-roadmap .roadmap-list li::before {
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   CODE
-========================================================= */
-
-details {
-    margin-bottom: 12px;
-
-    background: #07151a;
-
-    border: 1px solid var(--line);
-
-    border-radius: 10px;
-
-    overflow: hidden;
-}
-
-details[open] {
-    border-color: var(--green);
-}
-
-summary {
-    padding: 17px 20px;
-
-    color: var(--green);
-
-    font-family: monospace;
-
-    cursor: pointer;
-
-    user-select: none;
-}
-
-summary:hover {
-    background: rgba(0,255,200,.04);
-}
-
-pre {
-    margin: 0;
-
-    padding: 20px;
-
-    overflow-x: auto;
-
-    max-height: 500px;
-
-    background: #010405;
-
-    color: #b8d4d2;
-
-    font-family: monospace;
-
-    font-size: 12px;
-
-    line-height: 1.6;
-}
-
-code {
-    font-family: monospace;
-}
-
-.loading {
-    color: #71898c;
-}
-
-.error {
-    color: #ff6464;
-}
-
-
-/* =========================================================
-   FINAL
-========================================================= */
-
-.final-card {
-    text-align: center;
-
-    padding: 50px 30px;
-}
-
-.final-card h2 {
-    color: var(--green);
-
-    margin: 20px 0;
-
-    font-size: 28px;
-}
-
-.final-card p {
-    color: #9fb3b5;
-
-    font-family: monospace;
-
-    line-height: 1.7;
-}
-
-.final-flow {
-    margin-top: 25px;
-
-    color: var(--blue);
-
-    font-family: monospace;
-
+    place-items: center;
     font-size: 14px;
+  }
 
-    line-height: 1.8;
-}
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
 
+  .nav-links a:hover {
+    color: var(--text);
+  }
 
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-    margin-top: 100px;
-
-    padding: 35px;
-
-    text-align: center;
-
-    border-top: 1px solid var(--line);
-
-    color: #587174;
-
-    font-family: monospace;
-
+  .back-link {
+    padding: 7px 14px;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-}
+    color: var(--text);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
 
-/* =========================================================
-   MOBILE
-========================================================= */
+  .back-link:hover {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
 
-@media(max-width: 800px) {
+  /* =========================================================
+     CONTAINER & SECTIONS
+  ========================================================= */
+  .wrap {
+    width: min(1140px, 92%);
+    margin: 0 auto;
+  }
 
-    .cards,
-    .images,
-    .health-grid,
-    .steps,
-    .roadmap {
-        grid-template-columns: 1fr;
+  section {
+    padding: 84px 0;
+  }
+
+  .sec-head {
+    margin-bottom: 36px;
+  }
+
+  .sec-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--emerald);
+    margin-bottom: 8px;
+  }
+
+  .sec-kicker.blue {
+    color: var(--blue);
+  }
+
+  .sec-head h2 {
+    font-size: clamp(28px, 3.6vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+  }
+
+  .sec-head p {
+    margin-top: 8px;
+    max-width: 580px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* =========================================================
+     HERO BANNER
+  ========================================================= */
+  .hero {
+    padding: 64px 0 48px;
+  }
+
+  .hero-box {
+    background: linear-gradient(145deg, var(--surface) 0%, #0f1612 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: clamp(28px, 5vw, 56px);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+  }
+
+  .badge.blue {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: rgba(96, 165, 250, 0.25);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6.5vw, 68px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    line-height: 1.03;
+    max-width: 720px;
+  }
+
+  .hero h1 span {
+    color: var(--emerald);
+  }
+
+  .hero-copy {
+    margin-top: 18px;
+    max-width: 600px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    padding: 11px 20px;
+    border-radius: var(--r-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-emerald {
+    background: var(--emerald);
+    color: #07120d;
+    border: 1px solid var(--emerald);
+  }
+
+  .btn-emerald:hover {
+    background: #4ade80;
+    border-color: #4ade80;
+  }
+
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--border-hover);
+  }
+
+  /* =========================================================
+     OVERVIEW CARDS
+  ========================================================= */
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    transition: border-color 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+
+  .icon-box img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* =========================================================
+     MEDIA & CIRCUIT
+  ========================================================= */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .frame-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+  }
+
+  .frame-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .img-slot {
+    width: 100%;
+    height: 320px;
+    border-radius: var(--r-md);
+    background: #070a08;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .frame-card.wide .img-slot {
+    height: 440px;
+  }
+
+  .img-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .power-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .power-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .power-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .power-flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .power-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .power-pill img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .arrow {
+    color: var(--faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* =========================================================
+     DETECTION STATES
+  ========================================================= */
+  .states-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .state-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 20px;
+  }
+
+  .state-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .state-label span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .st-green { color: var(--emerald); }
+  .st-green span { background: var(--emerald); }
+
+  .st-yellow { color: var(--amber); }
+  .st-yellow span { background: var(--amber); }
+
+  .st-red { color: var(--rose); }
+  .st-red span { background: var(--rose); }
+
+  .st-gray { color: var(--slate); }
+  .st-gray span { background: var(--slate); }
+
+  .state-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* =========================================================
+     CURRENT VS FUTURE
+  ========================================================= */
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 28px;
+  }
+
+  .phase-card.drone {
+    border-color: rgba(96, 165, 250, 0.3);
+  }
+
+  .phase-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    margin-bottom: 14px;
+  }
+
+  .phase-card.drone .phase-tag {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .phase-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .phase-card > p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+
+  .list li img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* =========================================================
+     CODE VIEWER
+  ========================================================= */
+  .code-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .code-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .copy-btn {
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    background: #0e1310;
+  }
+
+  .tab {
+    padding: 12px 18px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .tab:hover {
+    color: var(--text);
+  }
+
+  .tab.active {
+    color: var(--emerald);
+    background: var(--surface);
+    box-shadow: inset 0 -2px 0 var(--emerald);
+  }
+
+  .code-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--faint);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-area {
+    display: flex;
+    height: 440px;
+    overflow: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .ln {
+    padding: 18px 12px;
+    text-align: right;
+    color: var(--faint);
+    user-select: none;
+    border-right: 1px solid var(--border);
+    min-width: 46px;
+  }
+
+  .code-pre {
+    padding: 18px;
+    color: #dce7e0;
+    white-space: pre;
+    flex: 1;
+  }
+
+  /* =========================================================
+     FOOTER
+  ========================================================= */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--faint);
+  }
+
+  /* =========================================================
+     RESPONSIVE
+  ========================================================= */
+  @media (max-width: 900px) {
+    .cards-3,
+    .media-grid,
+    .split-2 {
+      grid-template-columns: 1fr;
     }
 
-    .flow-wrapper,
-    .future-flow-wrapper {
-        overflow-x: hidden;
+    .states-4 {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .flowchart,
-    .future-flowchart {
-        min-width: 0;
+    .frame-card.wide .img-slot {
+      height: 300px;
+    }
+  }
 
-        flex-direction: column;
+  @media (max-width: 600px) {
+    .nav-links {
+      display: none;
     }
 
-    .flow-arrow,
-    .future-arrow {
-        transform: rotate(90deg);
+    section {
+      padding: 60px 0;
     }
 
-    .flow-box,
-    .future-flow-box {
-        width: 100%;
-
-        max-width: 300px;
+    .states-4 {
+      grid-template-columns: 1fr;
     }
 
-    .architecture-card {
-        overflow-x: hidden;
+    .img-slot {
+      height: 240px;
     }
-
-    .architecture {
-        min-width: 0;
-
-        flex-direction: column;
-    }
-
-    .arch-arrow {
-        transform: rotate(90deg);
-    }
-
-    header {
-        min-height: 80vh;
-    }
-
-    h1 {
-        font-size: 48px;
-    }
-
-    .section-title {
-        gap: 10px;
-    }
-
-    h2 {
-        font-size: 19px;
-    }
-
-    .image-card > img {
-        height: 250px;
-    }
-
-}
-
+  }
 </style>
-
 </head>
-
-
 <body>
 
-
-<!-- =========================================================
-     HERO
-========================================================= -->
-
-<header>
-
-<div class="container">
-
-    <a href="../" class="back-link">← Back to portfolio</a>
-
-    <div class="tag">
-        SMART AGRICULTURE PROJECT
-    </div>
-
-    <h1>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">◈</span>
         SMART FARM AI
-    </h1>
+      </a>
 
-    <p class="subtitle">
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#vision">Vision &amp; Circuit</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#code">Source Code</a>
+      </nav>
 
-        An AI-assisted plant monitoring system
-        using an ESP32-CAM prototype, Python,
-        OpenCV and a web dashboard.
+      <a href="../" class="back-link">← Back to portfolio</a>
+    </div>
+  </header>
 
-    </p>
+  <main class="wrap">
 
-    <div class="status">
-        PROTOTYPE ONLINE
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-box">
+        <div class="badges">
+          <span class="badge"><span class="dot"></span>ESP32-CAM PROTOTYPE ONLINE</span>
+          <span class="badge blue"><span class="dot"></span>FUTURE: AUTONOMOUS DRONE</span>
+        </div>
+
+        <h1>Smart Farm <span>AI</span></h1>
+
+        <p class="hero-copy">
+          Plant monitoring with an ESP32-CAM, Python, and OpenCV. It captures leaf images, checks plant color to spot stress early, and displays results on a web dashboard.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#vision" class="btn btn-emerald">View Vision &amp; Circuit</a>
+          <a href="#code" class="btn btn-ghost">Inspect Source Code</a>
+        </div>
+      </div>
     </div>
 
-    <div class="future-note">
-
-        CURRENT: ESP32-CAM
-        <br>
-        FUTURE: AUTONOMOUS DRONE FARM MONITORING
-
-    </div>
-
-</div>
-</header>
-
-
-<!-- =========================================================
-     WHAT I MADE
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        01
-    </span>
-
-    <h2>
-        WHAT I MADE
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="cards">
-
-
-<div class="card current">
-
-    <img
-        class="card-icon"
-        src="assets/esp32-cam.png"
-        style="transform: scale(2);"
-        alt="ESP32-CAM"
-    >
-
-   
-    <h3>
-        CAMERA PROTOTYPE
-    </h3>
-
-    <p>
-        I used an ESP32-CAM to capture
-        images of the plants.
-    </p>
-
-</div>
-
-
-<div class="card current">
-
-    <img
-        class="card-icon"
-        src="assets/opencv.png"
-        style="border-radius:5px ;"
-        alt="OpenCV"
-    >
-
-    <h3>
-        DETECTION
-    </h3>
-
-    <p>
-        I used Python and OpenCV to
-        analyse plant colours and detect
-        possible problems.
-    </p>
-
-</div>
-
-
-<div class="card current">
-
-    <img
-        class="card-icon"
-        src="assets/dashboard-icon.png"
-        alt="Dashboard"
-    >
-
-    <h3>
-        DASHBOARD
-    </h3>
-
-    <p>
-        I made a web dashboard to display
-        plant condition and processed results.
-    </p>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     VISION DATA
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        02
-    </span>
-
-    <h2>
-        VISION DATA
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="images">
-
-
-<div class="image-card">
-
-    <img
-        src="assets/data.png"
-        alt="Plant camera image"
-    >
-
-
-
-</div>
-
-
-<div class="image-card">
-
-    <img
-        src="assets/dashboard.png"
-        alt="Plant detection dashboard"
-    >
-
-
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     CIRCUIT
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        03
-    </span>
-
-    <h2>
-        CIRCUIT
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="circuit-card">
-
-    <img
-        src="assets/circuit.png"
-        style="border-radius: 100px;"
-        alt="Smart Farm AI circuit diagram"
-    >
-
-
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     CURRENT SYSTEM FLOW
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        04
-    </span>
-
-    <h2>
-        CURRENT SYSTEM FLOW
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="flow-wrapper">
-
-<div class="flowchart">
-
-
-<div class="flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/esp32-cam.png"
-        style="transform: scale(2);"
-            alt="ESP32-CAM"
-        >
-    </div>
-
-    <h3>
-        ESP32-CAM
-    </h3>
-
-    <p>
-        Captures the
-        plant image.
-    </p>
-
-</div>
-
-
-<div class="flow-arrow">
-    →
-</div>
-
-
-<div class="flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/python.png"
-            alt="Python"
-        >
-    </div>
-
-    <h3>
-        PYTHON
-    </h3>
-
-    <p>
-        Receives and
-        processes image.
-    </p>
-
-</div>
-
-
-<div class="flow-arrow">
-    →
-</div>
-
-
-<div class="flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/opencv.png"
-            style="border-radius:5px ;"
-            alt="OpenCV"
-        >
-    </div>
-
-    <h3>
-        OPENCV
-    </h3>
-
-    <p>
-        Checks plant
-        colours.
-    </p>
-
-</div>
-
-
-<div class="flow-arrow">
-    →
-</div>
-
-
-<div class="flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/data-json.png"
-            style="transform: scale(1.5);"
-            alt="Data JSON"
-        >
-    </div>
-
-    <h3>
-        DATA.JSON
-    </h3>
-
-    <p>
-        Stores the
-        plant status.
-    </p>
-
-</div>
-
-
-<div class="flow-arrow">
-    →
-</div>
-
-
-<div class="flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/dashboard-icon.png"
-            alt="Dashboard"
-        >
-    </div>
-
-    <h3>
-        DASHBOARD
-    </h3>
-
-    <p>
-        Shows the
-        results.
-    </p>
-
-</div>
-
-
-<div class="flow-arrow">
-    →
-</div>
-
-
-<div class="flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/ai.png"
-            alt="AI"
-        >
-    </div>
-
-    <h3>
-        AI ASSISTANT
-    </h3>
-
-    <p>
-        Helps explain
-        the results.
-    </p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     FUTURE DRONE SYSTEM
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        05
-    </span>
-
-    <h2>
-        FUTURE DRONE SYSTEM
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="future-flow-wrapper">
-
-<div class="future-flowchart">
-
-
-<div class="future-flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/drone.png"
-            alt="Autonomous agricultural drone"
-        >
-    </div>
-
-    <h3>
-        AUTONOMOUS DRONE
-    </h3>
-
-    <p>
-        Flies over the
-        farm automatically.
-    </p>
-
-</div>
-
-
-<div class="future-arrow">
-    →
-</div>
-
-
-<div class="future-flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/aerial-camera.png"
-            alt="Aerial camera"
-        >
-    </div>
-
-    <h3>
-        AERIAL CAMERA
-    </h3>
-
-    <p>
-        Captures images
-        from above.
-    </p>
-
-</div>
-
-
-<div class="future-arrow">
-    →
-</div>
-
-
-<div class="future-flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/ai-vision.png"
-            alt="AI vision"
-        >
-    </div>
-
-    <h3>
-        AI VISION
-    </h3>
-
-    <p>
-        Analyses plant
-        health.
-    </p>
-
-</div>
-
-
-<div class="future-arrow">
-    →
-</div>
-
-
-<div class="future-flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/farm-map.png"
-            alt="Farm map"
-        >
-    </div>
-
-    <h3>
-        FARM MAP
-    </h3>
-
-    <p>
-        Locates areas
-        with problems.
-    </p>
-
-</div>
-
-
-<div class="future-arrow">
-    →
-</div>
-
-
-<div class="future-flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/dashboard-icon.png"
-            alt="Farm dashboard"
-        >
-    </div>
-
-    <h3>
-        DASHBOARD
-    </h3>
-
-    <p>
-        Shows farm-wide
-        results.
-    </p>
-
-</div>
-
-
-<div class="future-arrow">
-    →
-</div>
-
-
-<div class="future-flow-box">
-
-    <div class="icon">
-        <img
-            src="assets/ai.png"
-            alt="AI assistant"
-        >
-    </div>
-
-    <h3>
-        AI ASSISTANT
-    </h3>
-
-    <p>
-        Explains problems
-        and recommendations.
-    </p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     PLANT DETECTION
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        06
-    </span>
-
-    <h2>
-        PLANT DETECTION
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="health-grid">
-
-
-<div class="health healthy">
-
-    <strong>
-        DARK GREEN
-    </strong>
-
-    Healthy plant
-
-</div>
-
-
-<div class="health warning">
-
-    <strong>
-        LIGHT GREEN
-    </strong>
-
-    Warning
-
-</div>
-
-
-<div class="health critical">
-
-    <strong>
-        YELLOW
-    </strong>
-
-    Possible problem
-
-</div>
-
-
-<div class="health offline">
-
-    <strong>
-        MISSING
-    </strong>
-
-    No plant detected
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     HOW DETECTION WORKS
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        07
-    </span>
-
-    <h2>
-        HOW THE DETECTION WORKS
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="steps">
-
-
-<div class="step">
-
-    <div class="step-number">
-        STEP 01
-    </div>
-
-    <h3>
-        Take Picture
-    </h3>
-
-    <p>
-        The ESP32-CAM takes a picture
-        of the plant.
-    </p>
-
-</div>
-
-
-<div class="step">
-
-    <div class="step-number">
-        STEP 02
-    </div>
-
-    <h3>
-        Receive Image
-    </h3>
-
-    <p>
-        Python receives the image
-        from the camera.
-    </p>
-
-</div>
-
-
-<div class="step">
-
-    <div class="step-number">
-        STEP 03
-    </div>
-
-    <h3>
-        Check Colours
-    </h3>
-
-    <p>
-        OpenCV checks the colours
-        in the image.
-    </p>
-
-</div>
-
-
-<div class="step">
-
-    <div class="step-number">
-        STEP 04
-    </div>
-
-    <h3>
-        Save Result
-    </h3>
-
-    <p>
-        The plant status is saved
-        in data.json.
-    </p>
-
-</div>
-
-
-<div class="step">
-
-    <div class="step-number">
-        STEP 05
-    </div>
-
-    <h3>
-        Show Dashboard
-    </h3>
-
-    <p>
-        The website reads the data
-        and displays the result.
-    </p>
-
-</div>
-
-
-<div class="step">
-
-    <div class="step-number">
-        STEP 06
-    </div>
-
-    <h3>
-        AI Assistant
-    </h3>
-
-    <p>
-        The AI can help explain
-        the plant condition.
-    </p>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     POWER
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        08
-    </span>
-
-    <h2>
-        POWER
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="architecture-card">
-
-<div class="architecture">
-
-
-    <div class="arch-box">
-
-        <img
-            class="arch-box-image"
-            src="assets/battery.png"
-            style="transform: scale(2);"
-            alt="Battery"
-        >
-
-        BATTERY
-
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-
-        <img
-            class="arch-box-image"
-            src="assets/power-converter.png"
-            style="transform: scale(4);"
-            alt="Power converter"
-        >
-
-        POWER CONVERTER
-
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-
-        <img
-            class="arch-box-image"
-            src="assets/esp32-cam.png"
-        style="transform: scale(2);"
-            alt="ESP32-CAM"
-        >
-
-        ESP32-CAM
-
-    </div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     CURRENT ARCHITECTURE
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        09
-    </span>
-
-    <h2>
-        CURRENT SYSTEM ARCHITECTURE
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="architecture-card">
-
-<div class="architecture">
-
-
-    <div class="arch-box">
-        ESP32-CAM
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-        Python
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-        OpenCV
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-        data.json
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-        Dashboard
-    </div>
-
-
-    <div class="arch-arrow">
-        →
-    </div>
-
-
-    <div class="arch-box">
-        AI
-    </div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     FUTURE DRONE ARCHITECTURE
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        10
-    </span>
-
-    <h2>
-        FUTURE DRONE ARCHITECTURE
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="architecture-card">
-
-<div class="architecture">
-
-
-    <div class="arch-box future-arch">
-
-        <img
-            class="arch-box-image"
-            src="assets/drone.png"
-            alt="Drone"
-        >
-
-        DRONE
-
-    </div>
-
-
-    <div class="arch-arrow future-arch">
-        →
-    </div>
-
-
-    <div class="arch-box future-arch">
-
-        <img
-            class="arch-box-image"
-            src="assets/aerial-camera.png"
-            alt="Aerial camera"
-        >
-
-        AERIAL CAMERA
-
-    </div>
-
-
-    <div class="arch-arrow future-arch">
-        →
-    </div>
-
-
-    <div class="arch-box future-arch">
-
-        <img
-            class="arch-box-image"
-            src="assets/ai-vision.png"
-            alt="AI vision"
-        >
-
-        AI VISION
-
-    </div>
-
-
-    <div class="arch-arrow future-arch">
-        →
-    </div>
-
-
-    <div class="arch-box future-arch">
-
-        <img
-            class="arch-box-image"
-            src="assets/farm-map.png"
-            alt="Farm map"
-        >
-
-        FARM MAP
-
-    </div>
-
-
-    <div class="arch-arrow future-arch">
-        →
-    </div>
-
-
-    <div class="arch-box future-arch">
-
-        <img
-            class="arch-box-image"
-            src="assets/dashboard-icon.png"
-            alt="Dashboard"
-        >
-
-        DASHBOARD
-
-    </div>
-
-
-    <div class="arch-arrow future-arch">
-        →
-    </div>
-
-
-    <div class="arch-box future-arch">
-
-        <img
-            class="arch-box-image"
-            src="assets/ai.png"
-            alt="AI"
-        >
-
-        AI
-
-    </div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     DEVELOPMENT ROADMAP
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        11
-    </span>
-
-    <h2>
-        DEVELOPMENT ROADMAP
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<div class="roadmap">
-
-
-<div class="roadmap-card">
-
-    <h3>
-        CURRENT PROTOTYPE
-    </h3>
-
-    <ul class="roadmap-list">
-
-        <li>
-            ESP32-CAM image capture
-        </li>
-
-        <li>
-            Python image processing
-        </li>
-
-        <li>
-            OpenCV plant detection
-        </li>
-
-        <li>
-            JSON data storage
-        </li>
-
-        <li>
-            Web dashboard
-        </li>
-
-        <li>
-            AI-assisted explanation
-        </li>
-
-    </ul>
-
-</div>
-
-
-<div class="roadmap-card future-roadmap">
-
-    <h3>
-        FUTURE DEVELOPMENT
-    </h3>
-
-    <ul class="roadmap-list">
-
-        <li>
-            Drone-based image capture
-        </li>
-
-        <li>
-            Automated farm flights
-        </li>
-
-        <li>
-            Aerial plant monitoring
-        </li>
-
-        <li>
-            GPS-based problem locations
-        </li>
-
-        <li>
-            Farm health mapping
-        </li>
-
-        <li>
-            AI-assisted farm recommendations
-        </li>
-
-    </ul>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     SOURCE CODE
-========================================================= -->
-
-<section class="container">
-
-<div class="section-title">
-
-    <span class="section-number">
-        12
-    </span>
-
-    <h2>
-        SOURCE CODE
-    </h2>
-
-    <div class="section-line"></div>
-
-</div>
-
-
-<details>
-
-<summary>
-    01 // server.py — Camera + OpenCV
-</summary>
-
-<pre><code id="serverPy"
-class="loading">Loading server.py...</code></pre>
-
-</details>
-
-
-<details>
-
-<summary>
-    02 // main.py — Processing Engine
-</summary>
-
-<pre><code id="serverJs"
-class="loading">Loading server.js...</code></pre>
-
-</details>
-
-
-<details>
-
-<summary>
-    03 // index.js — Dashboard
-</summary>
-
-<pre><code id="indexJs"
-class="loading">Loading index.js...</code></pre>
-
-</details>
-
-
-<details>
-
-<summary>
-    04 // index.html — Dashboard
-</summary>
-
-<pre><code id="indexHtml"
-class="loading">Loading index.html...</code></pre>
-
-</details>
-
-
-</section>
-
-
-<!-- =========================================================
-     FINAL
-========================================================= -->
-
-<section class="container">
-
-<div class="card final-card">
-
-    <div class="tag">
-        PROJECT GOAL
-    </div>
-
-    <h2>
-        FIND PLANT PROBLEMS EARLY
-    </h2>
-
-    <p>
-        The current prototype uses an ESP32-CAM
-        to monitor plants and analyse their condition.
-    </p>
-
-    <div class="final-flow">
-
-        CURRENT
-        <br>
-
-        ESP32-CAM → AI VISION → DASHBOARD
-
-        <br><br>
-
-        FUTURE
-
-        <br>
-
-        DRONE → AERIAL CAMERA → AI VISION
-        → FARM MAP → DASHBOARD → AI
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
-<footer>
-
-    SMART FARM AI
-
-    <br><br>
-
-    ESP32-CAM • PYTHON • OPENCV • AI • DRONE VISION
-
-</footer>
-
-
-<!-- =========================================================
-     LOAD CODE FROM /code/
-========================================================= -->
+    <!-- 01 / OVERVIEW -->
+    <section id="overview">
+      <div class="sec-head">
+        <div class="sec-kicker">01 / Overview</div>
+        <h2>How It Works</h2>
+        <p>Camera capture, OpenCV color checks, and a web dashboard work together in a simple pipeline.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <div class="icon-box">
+            <img src="assets/esp32-cam.png" style="transform: scale(1.7);" alt="ESP32-CAM">
+          </div>
+          <h3>Camera Capture</h3>
+          <p>An ESP32-CAM takes plant images and sends them over Wi-Fi for processing.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <img src="assets/opencv.png" style="border-radius: 5px;" alt="OpenCV">
+          </div>
+          <h3>OpenCV Detection</h3>
+          <p>Python and OpenCV check leaf colors to spot yellowing, stress, or missing plants.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <img src="assets/dashboard-icon.png" alt="Dashboard">
+          </div>
+          <h3>Dashboard &amp; AI</h3>
+          <p>Results are saved to <code>data.json</code> and shown on a dashboard with AI explanations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / VISION DATA & CIRCUIT -->
+    <section id="vision">
+      <div class="sec-head">
+        <div class="sec-kicker">02 / Hardware &amp; Output</div>
+        <h2>Vision Data &amp; Circuit</h2>
+        <p>Captured plant imagery, the dashboard view, and the power circuit.</p>
+      </div>
+
+      <div class="media-grid">
+        <div class="frame-card">
+          <div class="img-slot">
+            <img src="assets/data.png" alt="Plant camera image">
+          </div>
+        </div>
+
+        <div class="frame-card">
+          <div class="img-slot">
+            <img src="assets/dashboard.png" alt="Plant detection dashboard">
+          </div>
+        </div>
+
+        <div class="frame-card wide">
+          <div class="img-slot">
+            <img src="assets/circuit.png" alt="Smart Farm AI circuit diagram">
+          </div>
+        </div>
+      </div>
+
+      <div class="power-card">
+        <div>
+          <h4>Power Supply</h4>
+          <p>Battery power passes through a converter to run the ESP32-CAM cleanly.</p>
+        </div>
+
+        <div class="power-flow">
+          <div class="power-pill">
+            <img src="assets/battery.png" style="transform: scale(1.6);" alt="Battery">
+            Battery
+          </div>
+          <span class="arrow">→</span>
+          <div class="power-pill">
+            <img src="assets/power-converter.png" style="transform: scale(2.4);" alt="Power converter">
+            Converter
+          </div>
+          <span class="arrow">→</span>
+          <div class="power-pill">
+            <img src="assets/esp32-cam.png" style="transform: scale(1.6);" alt="ESP32-CAM">
+            ESP32-CAM
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / DETECTION STATES -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-kicker">03 / Detection</div>
+        <h2>Plant Health States</h2>
+        <p>Color detection groups plant status into four clear outcomes.</p>
+      </div>
+
+      <div class="states-4">
+        <div class="state-card">
+          <div class="state-label st-green"><span></span>DARK GREEN</div>
+          <p>Healthy plant.</p>
+        </div>
+
+        <div class="state-card">
+          <div class="state-label st-yellow"><span></span>LIGHT GREEN</div>
+          <p>Early warning.</p>
+        </div>
+
+        <div class="state-card">
+          <div class="state-label st-red"><span></span>YELLOW</div>
+          <p>Possible problem.</p>
+        </div>
+
+        <div class="state-card">
+          <div class="state-label st-gray"><span></span>MISSING</div>
+          <p>No plant detected.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CURRENT VS FUTURE -->
+    <section id="roadmap">
+      <div class="sec-head">
+        <div class="sec-kicker blue">04 / Roadmap</div>
+        <h2>Current Prototype &amp; Future Drone</h2>
+        <p>Starting with a fixed camera node and scaling up to aerial farm scans.</p>
+      </div>
+
+      <div class="split-2">
+        <div class="phase-card">
+          <span class="phase-tag">CURRENT PROTOTYPE</span>
+          <h3>ESP32-CAM Setup</h3>
+          <p>Stationary plant monitoring with Python, OpenCV, and a web dashboard.</p>
+          <ul class="list">
+            <li><img src="assets/esp32-cam.png" style="transform: scale(1.5);" alt="ESP32-CAM">ESP32-CAM image capture</li>
+            <li><img src="assets/python.png" alt="Python">Python &amp; OpenCV color checks</li>
+            <li><img src="assets/data-json.png" style="transform: scale(1.3);" alt="Data JSON">Status saved in <code>data.json</code></li>
+            <li><img src="assets/dashboard-icon.png" alt="Dashboard">Dashboard with AI assistant</li>
+          </ul>
+        </div>
+
+        <div class="phase-card drone">
+          <span class="phase-tag">FUTURE VISION</span>
+          <h3>Autonomous Drone</h3>
+          <p>Aerial scanning across wider crop areas with GPS problem mapping.</p>
+          <ul class="list">
+            <li><img src="assets/drone.png" alt="Autonomous drone">Automated drone farm flights</li>
+            <li><img src="assets/aerial-camera.png" alt="Aerial camera">Aerial camera imaging</li>
+            <li><img src="assets/ai-vision.png" alt="AI vision">AI vision plant analysis</li>
+            <li><img src="assets/farm-map.png" alt="Farm map">Farm health map &amp; AI advice</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / SOURCE CODE -->
+    <section id="code">
+      <div class="sec-head">
+        <div class="sec-kicker">05 / Source Code</div>
+        <h2>Project Files</h2>
+        <p>Source files loaded from <code>/code</code>.</p>
+      </div>
+
+      <div class="code-panel">
+        <div class="code-top">
+          <span class="code-path" id="codeWindowTitle">code/server.py</span>
+          <button class="copy-btn" id="copyButton">Copy</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-file="code/server.py">server.py</button>
+          <button class="tab" data-file="code/main.py">main.py</button>
+          <button class="tab" data-file="code/index.js">index.js</button>
+          <button class="tab" data-file="code/index.html">index.html</button>
+        </div>
+
+        <div class="code-meta">
+          <span id="languageLabel">Python — Camera + OpenCV</span>
+          <span id="lineCount">LOADING...</span>
+        </div>
+
+        <div class="code-area">
+          <div class="ln" id="lineNumbers">1</div>
+          <pre class="code-pre" id="codeContent">Loading source...</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    SMART FARM AI · ESP32-CAM · PYTHON · OPENCV · DRONE VISION
+  </footer>
 
 <script>
+const codeContent = document.getElementById("codeContent");
+const lineNumbers = document.getElementById("lineNumbers");
+const lineCount = document.getElementById("lineCount");
+const codeWindowTitle = document.getElementById("codeWindowTitle");
+const languageLabel = document.getElementById("languageLabel");
+const copyButton = document.getElementById("copyButton");
+const tabs = document.querySelectorAll(".tab");
 
-async function loadCode(file, elementId) {
+const fileDescriptions = {
+  "code/server.py": "Python — Camera + OpenCV",
+  "code/main.py": "Python — Processing Engine",
+  "code/index.js": "JavaScript — Dashboard Logic",
+  "code/index.html": "HTML — Dashboard UI"
+};
 
-    const element =
-        document.getElementById(elementId);
+let currentCode = "";
 
-    try {
-
-        const response =
-            await fetch(file);
-
-        if (!response.ok) {
-
-            throw new Error(
-                "HTTP " + response.status
-            );
-
-        }
-
-        const code =
-            await response.text();
-
-        element.textContent = code;
-
-        element.classList.remove("loading");
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "Could not load:",
-            file,
-            error
-        );
-
-        element.textContent =
-            "Could not load " + file;
-
-        element.classList.remove("loading");
-
-        element.classList.add("error");
-
-    }
-
+function createLineNumbers(code) {
+  const count = code.split("\n").length;
+  let out = "";
+  for (let i = 1; i <= count; i++) out += i + "\n";
+  return out;
 }
 
+async function loadCode(filePath) {
+  codeContent.textContent = "Loading " + filePath + "...";
+  codeWindowTitle.textContent = filePath;
+  languageLabel.textContent = fileDescriptions[filePath] || "";
 
-/*
-=========================================================
-GITHUB PAGES STRUCTURE
+  try {
+    const res = await fetch(filePath);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const code = await res.text();
+    currentCode = code;
+    codeContent.textContent = code;
+    lineNumbers.textContent = createLineNumbers(code);
+    lineCount.textContent = code.split("\n").length + " LINES";
+    copyButton.textContent = "Copy";
+  } catch {
+    currentCode = "";
+    codeContent.textContent = "Could not load " + filePath;
+    lineNumbers.textContent = "1";
+    lineCount.textContent = "FILE NOT LOADED";
+  }
+}
 
-/index.html
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    loadCode(tab.dataset.file);
+  });
+});
 
-/esp32-farm/
-    /assets/
-        data.png
-        dashboard.png
-        circuit.png
+copyButton.addEventListener("click", async () => {
+  if (!currentCode) return;
+  try {
+    await navigator.clipboard.writeText(currentCode);
+    copyButton.textContent = "Copied ✓";
+    setTimeout(() => (copyButton.textContent = "Copy"), 1500);
+  } catch {
+    copyButton.textContent = "Failed";
+  }
+});
 
-        esp32-cam.png
-        python.png
-        opencv.png
-        data-json.png
-        dashboard-icon.png
-        ai.png
-
-        battery.png
-        power-converter.png
-
-        drone.png
-        aerial-camera.png
-        ai-vision.png
-        farm-map.png
-
-    /code/
-        server.py
-        server.js
-        index.js
-        index.html
-=========================================================
-*/
-
-
-loadCode(
-    "code/server.py",
-    "serverPy"
-);
-
-loadCode(
-    "code/main.py",
-    "serverJs"
-);
-
-loadCode(
-    "code/index.js",
-    "indexJs"
-);
-
-loadCode(
-    "code/index.html",
-    "indexHtml"
-);
-
+loadCode("code/server.py");
 </script>
 
-
 </body>
-
 </html>
